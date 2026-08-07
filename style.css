@@ -603,8 +603,11 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       position: relative;
+    }
+
+    #leftPanelCard {
+      justify-content: flex-start;
     }
 
     /* Left Panel Card Header & Tabs (Mobile / Narrow Viewports Only) */

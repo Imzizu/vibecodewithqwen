@@ -18,18 +18,16 @@
   <style>
     /* Simulator-only: left panel params, results, session modal, loading */
 
-    #leftPanelCard {
-      justify-content: flex-start;
-      gap: 10px;
-      overflow: auto;
-    }
-
     .sim-panel {
       display: flex;
       flex-direction: column;
       gap: 10px;
       height: 100%;
       min-height: 0;
+    }
+
+    .sim-field input[type="number"] {
+      text-align: center;
     }
 
     .sim-panel-title {
@@ -77,13 +75,14 @@
       background: rgba(10, 12, 16, 0.65);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
-      padding: 9px 10px;
+      padding: 9px 4px;
       font-size: 0.88rem;
       font-family: 'JetBrains Mono', monospace;
       color: var(--text);
       outline: none;
       width: 100%;
       margin: 0;
+      text-align: center;
     }
 
     .sim-panel select {
@@ -731,20 +730,30 @@
             <input type="hidden" id="strategy" value="martingale">
           </div>
 
-          <div class="sim-field-row">
-            <div class="sim-field">
-              <label for="spins">Spins / Session</label>
-              <input type="number" id="spins" value="30" min="1" max="500" step="1">
+          <div class="sim-field">
+            <label for="spins">Spins / Session</label>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustField('spins', -1)">−</button>
+              <input type="number" id="spins" value="30" min="1" max="500" step="1" style="flex: 1; text-align: center;">
+              <button class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustField('spins', 1)">+</button>
             </div>
-            <div class="sim-field">
-              <label for="sessions">Sessions</label>
-              <input type="number" id="sessions" value="25" min="1" max="300" step="1">
+          </div>
+          <div class="sim-field">
+            <label for="sessions">Sessions</label>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustField('sessions', -1)">−</button>
+              <input type="number" id="sessions" value="25" min="1" max="300" step="1" style="flex: 1; text-align: center;">
+              <button class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustField('sessions', 1)">+</button>
             </div>
           </div>
 
           <div class="sim-field">
             <label for="bankroll">Starting Bankroll (£)</label>
-            <input type="number" id="bankroll" value="100.00" min="0.10" max="1000000" step="0.01">
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustField('bankroll', -10)">−</button>
+              <input type="number" id="bankroll" value="100.00" min="0.10" max="1000000" step="0.01" style="flex: 1; text-align: center;">
+              <button class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustField('bankroll', 10)">+</button>
+            </div>
           </div>
 
           <div class="sim-base-unit">
@@ -2361,6 +2370,23 @@
 
 
     // ---------- Sim bankroll bar / deposit / mute ----------
+    function adjustField(fieldId, delta) {
+      const input = document.getElementById(fieldId);
+      if (!input) return;
+      let val = parseFloat(input.value) || 0;
+      val += delta;
+      const min = parseFloat(input.min) || 0;
+      const max = parseFloat(input.max) || Infinity;
+      if (val < min) val = min;
+      if (val > max) val = max;
+      if (fieldId === 'bankroll') {
+        input.value = val.toFixed(2);
+      } else {
+        input.value = Math.round(val);
+      }
+      onSimParamChange();
+    }
+
     function setStrategy(strategy) {
       document.getElementById('strategy').value = strategy;
       document.querySelectorAll('.strategy-pill').forEach(p => {
