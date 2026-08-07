@@ -1,21 +1,32 @@
-# Web files
-*.html
-*.htm
-
-# Build artifacts
+```gitignore
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
 dist/
 build/
-*.min.js
-*.min.css
-*.bundle.js
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
 
 # Dependencies
+.venv/
+venv/
 node_modules/
+target/
+.gradle/
+.mypy_cache/
+.pytest_cache/
 
 # Logs and temp files
 *.log
 *.tmp
-*.temp
+*.swp
+*.swo
 
 # Environment
 .env
@@ -25,47 +36,25 @@ node_modules/
 # Editors
 .vscode/
 .idea/
-*.swp
-*.swo
 
-# OS
+# System files
 .DS_Store
 Thumbs.db
 
-# Python (if applicable)
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-venv/
-.venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
+# Coverage
+coverage/
+htmlcov/
 .coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.db
-*.sqlite
-*.sqlite3
-.pytest_cache/
-.mypy_cache/
-.hypothesis/
 
-# Compression
+# Compressed files
 *.zip
-*.tar.gz
-*.tar.bz2
-*.tar.xz
 *.gz
-*.rar
-*.7z
+*.tar
+*.tgz
 *.bz2
 *.xz
+*.7z
+*.rar
 *.zst
 *.lz4
 *.lzh
@@ -76,21 +65,8 @@ coverage.xml
 *.Z
 *.lz
 *.lzo
-
-# Coverage
-coverage/
-htmlcov/
-*.coverage
-
-# Gradle
-.gradle/
-build/
-
-# Target
-target/
-
-# Julia
-julia-*/
-
-# Zig
-zig*/
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+```

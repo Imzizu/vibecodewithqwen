@@ -19,9 +19,8 @@
     /* Simulator-only: left panel params, results, session modal, loading */
 
     #leftPanelCard {
-      justify-content: flex-start;
       gap: 10px;
-      overflow: auto;
+      justify-content: space-between !important;
     }
 
     .sim-panel {
@@ -30,6 +29,7 @@
       gap: 10px;
       height: 100%;
       min-height: 0;
+      justify-content: space-between;
     }
 
     .sim-panel-title {
@@ -83,6 +83,13 @@
       color: var(--text);
       outline: none;
       width: 100%;
+      margin: 0;
+      text-align: center;
+      -moz-appearance: textfield;
+    }
+    .sim-panel input[type="number"]::-webkit-outer-spin-button,
+    .sim-panel input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
       margin: 0;
     }
 
@@ -734,17 +741,29 @@
           <div class="sim-field-row">
             <div class="sim-field">
               <label for="spins">Spins / Session</label>
-              <input type="number" id="spins" value="30" min="1" max="500" step="1">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <button type="button" class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustSimField('spins', -1, 1, 500)">−</button>
+                <input type="number" id="spins" value="30" min="1" max="500" step="1" style="flex: 1; text-align: center;">
+                <button type="button" class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustSimField('spins', 1, 1, 500)">+</button>
+              </div>
             </div>
             <div class="sim-field">
               <label for="sessions">Sessions</label>
-              <input type="number" id="sessions" value="25" min="1" max="300" step="1">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <button type="button" class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustSimField('sessions', -1, 1, 300)">−</button>
+                <input type="number" id="sessions" value="25" min="1" max="300" step="1" style="flex: 1; text-align: center;">
+                <button type="button" class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustSimField('sessions', 1, 1, 300)">+</button>
+              </div>
             </div>
           </div>
 
           <div class="sim-field">
             <label for="bankroll">Starting Bankroll (£)</label>
-            <input type="number" id="bankroll" value="100.00" min="0.10" max="1000000" step="0.01">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustSimField('bankroll', -10, 0, 1000000)">−</button>
+              <input type="number" id="bankroll" value="100.00" min="0.10" max="1000000" step="0.01" style="flex: 1; text-align: center;">
+              <button type="button" class="btn btn-secondary" style="padding: 2px 10px; font-size: 1.1rem; border-radius: 6px;" onclick="adjustSimField('bankroll', 10, 0, 1000000)">+</button>
+            </div>
           </div>
 
           <div class="sim-base-unit">
@@ -889,6 +908,22 @@
   </div>
 
   <script>
+    // Helper function to adjust simulator input fields with +/- buttons
+    function adjustSimField(fieldId, delta, minVal, maxVal) {
+      const input = document.getElementById(fieldId);
+      if (!input) return;
+      let val = parseFloat(input.value) || 0;
+      val += delta;
+      if (val < minVal) val = minVal;
+      if (val > maxVal) val = maxVal;
+      // Handle decimals properly for bankroll
+      if (fieldId === 'bankroll') {
+        input.value = val.toFixed(2);
+      } else {
+        input.value = Math.floor(val);
+      }
+    }
+
     // ---------- Static roulette data ----------
     const RED_NUMS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
     const NUMBER_LAYOUT = [
