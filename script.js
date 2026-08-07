@@ -540,10 +540,16 @@ const RED_NUMS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30,
     function createDragCursor(amt) {
       const el = document.createElement('div');
       el.className = 'drag-chip-cursor';
-      const graphic = document.createElement('div');
-      graphic.className = 'chip-graphic ' + getChipColorClass(amt);
-      graphic.textContent = formatShort(amt);
-      el.appendChild(graphic);
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.dataset.value = amt;
+      const face = document.createElement('div');
+      face.className = 'chip-face';
+      const span = document.createElement('span');
+      span.textContent = formatShort(amt);
+      face.appendChild(span);
+      chip.appendChild(face);
+      el.appendChild(chip);
       document.body.appendChild(el);
       return el;
     }
@@ -881,11 +887,17 @@ const RED_NUMS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30,
           const chipStack = document.createElement('div');
           chipStack.className = 'chip-stack-3d draggable-bet';
 
-          const graphic = document.createElement('div');
-          graphic.className = 'chip-graphic ' + getChipColorClass(amt);
-          graphic.textContent = formatShort(amt);
+          const chip = document.createElement('div');
+          chip.className = 'chip';
+          chip.dataset.value = amt;
+          const face = document.createElement('div');
+          face.className = 'chip-face';
+          const span = document.createElement('span');
+          span.textContent = formatShort(amt);
+          face.appendChild(span);
+          chip.appendChild(face);
 
-          chipStack.appendChild(graphic);
+          chipStack.appendChild(chip);
           el.appendChild(chipStack);
 
           // Attach drag listeners to this placed chip
