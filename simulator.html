@@ -73,8 +73,7 @@
     }
 
     .sim-panel input[type="number"],
-    .sim-panel input[type="text"],
-    .sim-panel select {
+    .sim-panel input[type="text"] {
       background: rgba(10, 12, 16, 0.65);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
@@ -100,6 +99,42 @@
     .sim-panel select:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+
+    .strategy-pill-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(10, 12, 16, 0.65);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+    }
+
+    .strategy-pill {
+      flex: 1;
+      padding: 9px 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .strategy-pill:hover {
+      background: rgba(212, 168, 83, 0.08);
+      color: var(--text);
+    }
+
+    .strategy-pill.active {
+      background: rgba(212, 168, 83, 0.15);
+      color: var(--gold);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     }
 
     .sim-base-unit {
@@ -684,11 +719,16 @@
           <div class="sim-panel-title">Simulation Parameters</div>
 
           <div class="sim-field">
-            <label for="strategy">Strategy</label>
-            <select id="strategy">
-              <option value="martingale" selected>Martingale</option>
-              <option value="flat">Flat Betting</option>
-            </select>
+            <label>Strategy</label>
+            <div class="strategy-pill-tabs">
+              <button type="button" class="strategy-pill active" data-strategy="martingale" onclick="setStrategy('martingale')">
+                Martingale
+              </button>
+              <button type="button" class="strategy-pill" data-strategy="flat" onclick="setStrategy('flat')">
+                Flat Betting
+              </button>
+            </div>
+            <input type="hidden" id="strategy" value="martingale">
           </div>
 
           <div class="sim-field-row">
@@ -2262,7 +2302,7 @@
       document.getElementById('spins').value = 30;
       document.getElementById('sessions').value = 25;
       document.getElementById('bankroll').value = '100.00';
-      document.getElementById('strategy').value = 'martingale';
+      setStrategy('martingale');
       const disc = document.getElementById('disciplinedToggle');
       if (disc) disc.checked = false;
       document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
@@ -2311,7 +2351,7 @@
         if (state.spins) document.getElementById('spins').value = state.spins;
         if (state.sessions) document.getElementById('sessions').value = state.sessions;
         if (state.bankroll) document.getElementById('bankroll').value = state.bankroll;
-        if (state.strategy) document.getElementById('strategy').value = state.strategy;
+        if (state.strategy) setStrategy(state.strategy);
         if (typeof state.soundEnabled === 'boolean') {
           soundEnabled = state.soundEnabled;
           updateSoundIcon();
@@ -2321,6 +2361,15 @@
 
 
     // ---------- Sim bankroll bar / deposit / mute ----------
+    function setStrategy(strategy) {
+      document.getElementById('strategy').value = strategy;
+      document.querySelectorAll('.strategy-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.strategy === strategy);
+      });
+      saveState();
+      showToast('Strategy changed to ' + (strategy === 'martingale' ? 'Martingale' : 'Flat Betting'));
+    }
+
     function updateSimMetricsBar() {
       const bankrollEl = document.getElementById('bankrollDisplay');
       const bankrollInput = document.getElementById('bankroll');
@@ -2431,7 +2480,7 @@
     updateSoundIcon();
     setupPullToSpin();
 
-    ['spins', 'sessions', 'bankroll', 'strategy'].forEach(id => {
+    ['spins', 'sessions', 'bankroll'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('change', onSimParamChange);
