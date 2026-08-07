@@ -584,11 +584,15 @@
       gap: 10px;
       align-items: stretch;
       flex: 1;
+      height: calc(100vh - 220px);
+      max-height: calc(100vh - 220px);
     }
 
     @media (max-width: 1024px) {
       .play-grid {
         grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
       }
     }
 
@@ -603,8 +607,11 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       position: relative;
+    }
+    
+    #leftPanelCard {
+      justify-content: space-between;
     }
 
     /* Left Panel Card Header & Tabs (Mobile / Narrow Viewports Only) */
